@@ -306,6 +306,7 @@ footer { text-align: center; margin-top: 40px; font-size: 12px; opacity: 0.6; }
 
 <div class="container" id="mainContainer">
 <div id="english-content">
+<div class="top-nav"><a class="top-home-link" href="https://h2oesman.github.io/Taman_Ilmu/" data-taman-link><i class="fas fa-arrow-left"></i> Back to Garden of Knowledge</a></div>
 <div style="text-align:center;"><span class="level-badge">QURANIC ARABIC WORKBOOK</span></div>
 <h1 class="unit-title">Understanding Quranic Arabic</h1>
 <div class="unit-subtitle">by Imam Adam Jamal &middot; Getquranic.com</div>
@@ -339,8 +340,10 @@ footer { text-align: center; margin-top: 40px; font-size: 12px; opacity: 0.6; }
 <div style="color:var(--link-color); font-size:20px;"><i class="fas fa-arrow-right"></i></div>
 </div></a>
 <div class="note-box"><strong>Tip:</strong> Use the language button in the top right to switch between English and Bahasa Indonesia at any time, the dark mode button to change the theme, and the scroll arrows on the sides of the page to jump between sections.</div>
+<div class="unit-pagination"><div class="pagination-center"><a class="pagination-prev" href="https://h2oesman.github.io/Taman_Ilmu/" data-taman-link><i class="fas fa-arrow-left"></i> Back to Garden of Knowledge</a></div></div>
 </div>
 <div id="indonesian-content" class="hidden">
+<div class="top-nav"><a class="top-home-link" href="https://h2oesman.github.io/Taman_Ilmu/" data-taman-link><i class="fas fa-arrow-left"></i> Kembali ke Taman Ilmu</a></div>
 <div style="text-align:center;"><span class="level-badge">BUKU KERJA BAHASA ARAB AL-QUR&rsquo;AN</span></div>
 <h1 class="unit-title">Memahami Bahasa Arab Al-Qur&rsquo;an</h1>
 <div class="unit-subtitle">oleh Imam Adam Jamal &middot; Getquranic.com</div>
@@ -374,6 +377,7 @@ footer { text-align: center; margin-top: 40px; font-size: 12px; opacity: 0.6; }
 <div style="color:var(--link-color); font-size:20px;"><i class="fas fa-arrow-right"></i></div>
 </div></a>
 <div class="note-box"><strong>Tips:</strong> Gunakan tombol bahasa di pojok kanan atas untuk beralih antara Bahasa Inggris dan Bahasa Indonesia kapan saja, tombol mode gelap untuk mengubah tema, dan panah gulir di samping halaman untuk berpindah antar bagian.</div>
+<div class="unit-pagination"><div class="pagination-center"><a class="pagination-prev" href="https://h2oesman.github.io/Taman_Ilmu/" data-taman-link><i class="fas fa-arrow-left"></i> Kembali ke Taman Ilmu</a></div></div>
 </div>
 </div>
 
@@ -399,6 +403,10 @@ footer { text-align: center; margin-top: 40px; font-size: 12px; opacity: 0.6; }
             langToggle.innerHTML = '<i class="fas fa-flag"></i> 🇮🇩 Bahasa Indonesia';
         }
         safeSet('uqa-lang', lang);
+        var tamanLinks = document.querySelectorAll('[data-taman-link]');
+        for (var i = 0; i < tamanLinks.length; i++) {
+            tamanLinks[i].href = 'https://h2oesman.github.io/Taman_Ilmu/?lang=' + (lang === 'id' ? 'id' : 'en');
+        }
     }
     langToggle.addEventListener('click', function(){
         var cur = idContent.classList.contains('hidden') ? 'en' : 'id';
